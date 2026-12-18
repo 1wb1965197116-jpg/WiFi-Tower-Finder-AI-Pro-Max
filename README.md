@@ -1,13 +1,32 @@
 # WiFi Tower Finder AI Pro Max
 
-A starter Node.js 22 API, not yet a tower-finding application. `GET /health` returns an API health status; it does not check database connectivity. Unknown routes return 404.
+A Render-ready, iPhone-friendly connectivity intelligence dashboard.
 
-## Run locally
+## Current v1 capabilities
+- Mobile-friendly web dashboard
+- Backend health and capability endpoints
+- Connection scoring based on supplied signal, speed, latency, packet-loss and trust measurements
+- Optional OpenAI connectivity recommendations using the Responses API
+- Nearby mapped internet-access listings from OpenStreetMap Overpass, with user-approved browser geolocation
+- Optional PostgreSQL connectivity check
+- Explicit iOS capability and privacy disclosures
 
-Use Node.js 22, run `npm ci`, then `npm start`. Run `npm test` for the API test. The server listens on `PORT` (default 10000).
+## Run
+Node.js 22; `npm install`; `npm start`. Open the service URL.
 
-PostgreSQL is not provisioned or configured. `src/db.js` provides an opt-in connection pool using `DATABASE_URL`; nothing connects until application code calls `createPool()`. See `.env.example` for variable names. Set environment variables in your shell or hosting service; the app does not load `.env` files automatically. Never commit secrets.
+## API
+- `GET /health`
+- `GET /api/status`
+- `POST /api/analyze` with JSON `{"networks":[{"name":"Home Wi-Fi","signal":-60,"downloadMbps":100,"latencyMs":30,"packetLoss":0,"secure":true}]}`
+- `GET /api/hotspots?lat=40.7&lon=-74.0&radius=3000`
 
 ## Render
+Build: `npm install`
+Start: `npm start`
+Health check: `/health`
+Node: 22.x
 
-`render.yaml` describes a Node web service and a PostgreSQL resource in Ohio. It is only a blueprint, not a deployment. In Render, select **My Workspace**, connect this repository, and review the blueprint, available plans and charges before creating anything. Applying it can create billable resources; no plan is selected here. Render will provide the database connection URL if the blueprint is applied. The database remains unconfigured until then. Workspace selection is made in the Render dashboard, not encoded in the blueprint.
+Optional environment variables: `OPENAI_API_KEY`, `OPENAI_MODEL`, `DATABASE_URL`.
+
+## Platform limits
+iOS does not allow ordinary third-party apps to freely scan all nearby Wi-Fi networks, access all neighboring cellular tower radio details, or force-join arbitrary networks. This project does not bypass iOS restrictions. Starlink router telemetry and cellular coverage/tower data require separately configured, authorized providers. OpenStreetMap hotspot listings are community-contributed and do not verify live availability or free access.
