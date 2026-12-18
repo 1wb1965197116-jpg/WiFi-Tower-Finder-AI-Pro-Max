@@ -1,0 +1,22 @@
+# Blueprint only: importing and applying it will create resources and may incur charges.
+# Choose the My Workspace workspace and review plans and costs in Render before applying.
+services:
+  - type: web
+    name: wifi-tower-finder-ai-pro-max
+    runtime: node
+    region: ohio
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: wifi-tower-finder-db
+          property: connectionString
+# Placeholder definition, not a provisioned database. Review the plan before applying.
+databases:
+  - name: wifi-tower-finder-db
+    region: ohio
+    ipAllowList: []
