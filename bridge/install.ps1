@@ -10,7 +10,9 @@ if ($major -lt 22) { throw "Node.js 22 or newer is required. Detected $nodeVersi
 
 if (-not (Test-Path ".env")) {
   $bytes = New-Object byte[] 48
-  [System.Security.Cryptography.RandomNumberGenerator]::Fill($bytes)
+  $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+  $rng.GetBytes($bytes)
+  $rng.Dispose()
   $token = [Convert]::ToBase64String($bytes).Replace('+','-').Replace('/','_').TrimEnd('=')
   @"
 BRIDGE_API_TOKEN=$token
