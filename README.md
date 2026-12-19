@@ -66,6 +66,10 @@ To enable cellular lookup:
 
 OpenCellID is a community-contributed dataset. Coverage may be incomplete; cell records are not guaranteed physical tower sites, current operational sites, or a live reading of the iPhone's serving cell. OpenCellID data is licensed under CC BY-SA 4.0; the app displays provider attribution.
 
+## Starlink local bridge (Windows)
+
+See [`bridge/README.md`](bridge/README.md) for the optional read-only Windows companion, setup, Tailscale access, and network requirements. The bridge uses Starlink's local gRPC API and is not deployed to Render because it must run on a device with access to the private home network.
+
 ## Run locally
 
 Requires Node.js 22.
@@ -93,7 +97,7 @@ Render is configured for automatic deploys on commits to `main`.
 - Network scores are estimates based only on measurements entered by the user. They are not independently measured unless the user runs the app-path test.
 - OpenStreetMap internet-access tags are community map data; they do not verify that an access point is active, free, reachable, or authorized for the user.
 - The built-in speed test measures traffic between the browser and this app's Render hosting region, not general internet speed or a carrier-certified measurement.
-- Live Starlink router/dish telemetry is not connected. Starlink local APIs are on the user's private network and cannot be reached directly by this cloud-hosted Render service. A separately secured local bridge or companion app is needed before live Starlink metrics can be displayed.
+- Starlink local bridge companion is included under `bridge/`. It runs read-only on a Windows PC, reads the official local gRPC diagnostics where reachable, and can be exposed to the user's iPhone through Tailscale Serve. The dashboard now has a bridge URL/token panel. This integration is not active until the companion is installed, the PC can reach the Starlink LAN endpoints, Tailscale Serve is configured, and the user enters the private URL/token in the dashboard. No router port forwarding or Tailscale Funnel is required or recommended.
 - The app does not collect Wi-Fi passwords and does not automatically connect to networks.
 
 ## Security notes
