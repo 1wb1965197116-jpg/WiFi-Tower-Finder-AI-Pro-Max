@@ -37,7 +37,7 @@ Use the HTTPS hostname shown by Tailscale Serve from the iPhone. Tailnet access 
 
 ## Current integration state
 
-This bridge is a separate local companion. The cloud dashboard does not yet automatically discover it. The next app change will add a bridge URL/token connection panel, with the token stored only in the browser on the device where you enter it. For now, test the local bridge health endpoint and then the authenticated `GET /api/starlink/diagnostics` route.
+This bridge is a separate local companion. The cloud dashboard now includes a Starlink local bridge panel. Enter the Tailscale Serve HTTPS hostname and the private token in that panel; the token is stored only in that browser's local storage. Then press **Connect / refresh**. The dashboard requests the authenticated `GET /api/starlink/diagnostics` route.
 
 ## Network notes
 
